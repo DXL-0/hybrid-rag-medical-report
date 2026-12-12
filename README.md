@@ -26,6 +26,24 @@ hybrid-rag-medical-report/
 └── notebooks/            # Jupyter notebooks
 ```
 
+## Code map (paper module → code)
+
+If you are reading this together with the paper, this table maps each
+component described in the text to the file that implements it.
+
+| Paper module | File | What it does |
+|---|---|---|
+| Data loading | `data/mimic_cxr.py` | images, reports, CheXpert labels and train/valid/test splits |
+| Visual encoding | `models/visual_encoder.py` — `BioMedCLIPVisualEncoder` | BioMedCLIP image encoder, 512-d embedding |
+| Disease classification | `models/disease_classifier.py` — `MultiLabelClassifier` | multi-label head with sigmoid activation and BCE loss |
+| Index building | `retrieval/index_builder.py` — `IndexBuilder` | batch feature extraction, persisted as a FAISS index |
+| Hybrid retrieval | `retrieval/hybrid_retriever.py` — `HybridRetriever` | visual recall → semantic rerank → final candidate list |
+| Difference-aware prompting | `rag/difference_aware.py` — `DifferenceDetector` | compares the current label set with retrieved reference cases |
+| ICL example selection | `rag/icl_module.py` — `ICLModule` | selects in-context examples by similarity and diversity |
+| LLM generation | `models/report_generator.py` — `ReportGenerator` | Qwen/Llama loading, 4-bit quantisation, text decoding |
+| Ablation entry point | `scripts/ablation_study.py` — `ABLATION_CONFIGS` | runs the pipeline with and without difference-aware prompting |
+| Single-image inference | `scripts/inference.py` — `HybridRAGInference` | end-to-end report generation for one image |
+
 ## Installation
 
 ```bash
