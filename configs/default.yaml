@@ -1,0 +1,150 @@
+# Default configuration for Hybrid-RAG Medical Report Generation
+
+# Project settings
+project:
+  name: "med_rag"
+  version: "1.0.0"
+  description: "Hybrid-RAG Medical Image Report Generation"
+
+# Data settings
+data:
+  # Dataset path (update after MIMIC-CXR download)
+  # data_dir: "data/mimic_cxr"  # Uncomment after downloading real data
+  data_dir: "data/mock"  # Using mock data for development/testing
+  # Mock data for development
+  mock_data_dir: "data/mock"
+  # Image settings
+  image_size: 224
+  # Data splits
+  splits:
+    train: "train"
+    valid: "valid"
+    test: "test"
+  # Max samples per split (for debugging, -1 for all)
+  max_samples:
+    train: -1
+    valid: -1
+    test: -1
+
+# Model settings
+model:
+  # Visual encoder
+  visual_encoder:
+    name: "biomedclip"
+    pretrained: "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+    feature_dim: 512
+    freeze: true
+    # Local path for offline use
+    local_path: "/path/to/huggingface/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+
+  # Disease classifier
+  disease_classifier:
+    hidden_dim: 256
+    num_classes: 14  # CheXbert labels
+    dropout: 0.3
+    pretrained_path: null
+
+  # LLM settings
+  llm:
+    name: "llama3-8b-instruct"
+    model_path: "/path/to/huggingface/huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+    max_length: 4096
+    quantize: true
+    local_files_only: true  # Offline mode
+    quantization_config:
+      load_in_4bit: true
+      bnb_4bit_compute_dtype: "float16"
+      bnb_4bit_use_double_quant: true
+      bnb_4bit_quant_type: "nf4"
+    # Alternative models (local paths)
+    alternatives:
+      qwen2.5-7b-instruct:
+        model_path: "/path/to/huggingface/Qwen/Qwen2.5-7B-Instruct"
+        max_length: 32768
+      qwen3-8b:
+        model_path: "/path/to/huggingface.co/Qwen/Qwen3-8B"
+        max_length: 32768
+
+# Retrieval settings
+retrieval:
+  # Vector database
+  vector_db:
+    type: "faiss"
+    index_type: "IVF-PQ"  # Options: Flat, IVF, IVF-PQ, HNSW
+    nlist: 100  # For IVF
+    nprobe: 10  # Search probes
+    m: 32  # PQ subquantizers
+    nbits: 8  # Bits per subquantizer
+    metric: "cosine"
+
+  # Hybrid retrieval
+  hybrid:
+    visual_weight: 0.6
+    semantic_weight: 0.4
+    top_k: 10
+    rerank: true
+    rerank_top_k: 5
+
+# RAG settings
+rag:
+  # Prompt settings
+  prompt:
+    template: "difference_aware"  # Options: naive, reasoning, difference_aware
+    max_examples: 5
+    min_examples: 1
+
+  # In-context learning
+  icl:
+    adaptive: true
+    diversity_threshold: 0.7
+    max_tokens: 2048
+
+# Training settings
+training:
+  batch_size: 8
+  num_epochs: 10
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 4
+  fp16: true
+
+  # Optimizer
+  optimizer: "adamw"
+  scheduler: "cosine"
+
+  # Checkpoint
+  save_dir: "checkpoints"
+  save_every: 1
+  eval_every: 500
+
+# Evaluation settings
+evaluation:
+  metrics:
+    - "bleu"
+    - "rouge"
+    - "meteor"
+    - "radgraph_f1"
+    - "radcliq"
+
+  # RadGraph settings
+  radgraph:
+    model_type: "radgraph"
+    checkpoint: "public"
+
+  # Output
+  output_dir: "results/evaluation"
+  save_predictions: true
+
+# Logging settings
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  use_wandb: false
+  wandb_project: "med_rag"
+
+# Device settings
+device:
+  cuda: true
+  device_id: 0
+  seed: 42

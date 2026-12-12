@@ -1,0 +1,46 @@
+# Core dependencies
+torch>=2.0.0
+transformers>=4.36.0
+accelerate>=0.24.0
+
+# 4-bit quantization
+bitsandbytes>=0.41.0
+
+# Vector database
+faiss-cpu>=1.7.4
+# faiss-gpu>=1.7.4  # Uncomment if using GPU
+
+# Visual encoder
+open_clip_torch>=2.24.0
+timm>=0.9.0
+
+# NLP utilities
+nltk>=3.8.0
+rouge_score>=0.1.2
+pycocoevalcap>=1.0.0
+
+# RadGraph evaluation
+radgraph
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+Pillow>=10.0.0
+pydicom>=2.4.0
+
+# Utilities
+tqdm>=4.66.0
+pyyaml>=6.0
+omegaconf>=2.3.0
+
+# Distributed training (optional)
+fairscale>=0.4.0
+
+# Logging
+wandb>=0.15.0
+tensorboard>=2.14.0
+
+# Development
+pytest>=7.4.0
+black>=23.0.0
+isort>=5.12.0

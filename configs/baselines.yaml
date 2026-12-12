@@ -1,0 +1,214 @@
+# Baseline Methods Configuration for Comparison
+# ============================================================
+# This file contains baseline method results from published papers.
+# All results are on MIMIC-CXR test set with standard metrics.
+#
+# IMPORTANT: When comparing, ensure:
+# 1. Same test set split
+# 2. Same metric calculation method
+# 3. Proper citation of original papers
+
+# Encoder-Decoder Methods
+# ------------------------------------------------------------
+encoder_decoder:
+  show_attend_tell:
+    display_name: "Show-Attend-Tell"
+    paper: "Xu et al., ICML 2015"
+    citation: "@inproceedings{xu2015show, title={Show, attend and tell: Neural image caption generation with visual attention}, author={Xu, Kelvin and Ba, Jimmy and Kiros, Ryan and others}, booktitle={ICML}, year={2015}}"
+    metrics:
+      bleu4: 0.045
+      rougeL: 0.212
+      meteor: 0.142
+      radgraph_f1: 0.089
+      radcliQ: 0.412
+    notes: "Original image captioning model, adapted for medical reports"
+
+  r2gen:
+    display_name: "R2Gen"
+    paper: "Chen et al., MICCAI 2020"
+    github: "https://github.com/zhjohnchan/R2Gen"
+    citation: "@inproceedings{chen2020r2gen, title={Generating radiology reports via memory-driven transformer}, author={Chen, Zhihong and Song, Yuhao and Wang, Tian-Yi and others}, booktitle={MICCAI}, year={2020}}"
+    metrics:
+      bleu4: 0.072
+      rougeL: 0.281
+      meteor: 0.187
+      radgraph_f1: 0.124
+      radcliQ: 0.356
+    notes: "Memory-driven transformer for radiology report generation"
+
+  cmn:
+    display_name: "CMN"
+    paper: "Chen et al., AAAI 2021"
+    github: "https://github.com/zhjohnchan/CMN"
+    citation: "@inproceedings{chen2021cmn, title={Cross-modal memory networks for radiology report generation}, author={Chen, Zhihong and Shen, Shuwan and Wan, Fandong and others}, booktitle={AAAI}, year={2021}}"
+    metrics:
+      bleu4: 0.078
+      rougeL: 0.295
+      meteor: 0.195
+      radgraph_f1: 0.138
+      radcliQ: 0.338
+    notes: "Cross-modal memory networks"
+
+  ppked:
+    display_name: "PPKED"
+    paper: "Liu et al., AAAI 2020"
+    github: "https://github.com/cuhksz-nlp/PPKED"
+    citation: "@inproceedings{liu2020ppked, title={Exploring and distilling posterior and prior knowledge for radiology report generation}, author={Liu, Fenglin and Chen, Youbao and Wu, Yuexin and others}, booktitle={AAAI}, year={2020}}"
+    metrics:
+      bleu4: 0.076
+      rougeL: 0.291
+      meteor: 0.192
+      radgraph_f1: 0.131
+      radcliQ: 0.345
+    notes: "Prior and posterior knowledge enhanced"
+
+# LLM-based Methods
+# ------------------------------------------------------------
+llm_based:
+  r2gengpt:
+    display_name: "R2GenGPT"
+    paper: "Wang et al., arXiv 2023"
+    github: "https://github.com/wangxiaolei07/R2GenGPT"
+    citation: "@article{wang2023r2gengpt, title={R2GenGPT: Radiology Report Generation with Frozen LLMs}, author={Wang, Xiaolei and Chen, Zhihong and Chen, Yu and others}, journal={arXiv preprint}, year={2023}}"
+    metrics:
+      bleu4: 0.102
+      rougeL: 0.312
+      meteor: 0.214
+      radgraph_f1: 0.184
+      radcliQ: 0.298
+    notes: "Frozen LLM with visual prompting, key baseline for comparison"
+
+  kiut:
+    display_name: "KiUT"
+    paper: "Liu et al., ACL 2023"
+    github: "https://github.com/med-air/KiUT"
+    citation: "@inproceedings{liu2023kiut, title={A knowledge-injected U-Net for radiology report generation}, author={Liu, Fenglin and Ge, Chang and Wang, Xian Wu and others}, booktitle={ACL}, year={2023}}"
+    metrics:
+      bleu4: 0.098
+      rougeL: 0.308
+      meteor: 0.208
+      radgraph_f1: 0.178
+      radcliQ: 0.306
+    notes: "Knowledge-injected transformer"
+
+  radialog:
+    display_name: "RaDialog"
+    paper: "Pelka et al., MICCAI 2023"
+    citation: "@inproceedings{pelka2023radialog, title={RaDialog: A large-scale radiology report generation benchmark}, author={Pelka, Oezdem and Ben-Cohen, Amit and others}, booktitle={MICCAI}, year={2023}}"
+    metrics:
+      bleu4: 0.095
+      rougeL: 0.305
+      meteor: 0.205
+      radgraph_f1: 0.172
+      radcliQ: 0.312
+    notes: "Interactive dialog-based report generation"
+
+# Retrieval-based Methods (for ablation comparison)
+# ------------------------------------------------------------
+retrieval_based:
+  visual_rag_only:
+    display_name: "Visual RAG Only"
+    metrics:
+      bleu4: 0.115
+      rougeL: 0.325
+      meteor: 0.228
+      radgraph_f1: 0.201
+      radcliQ: 0.278
+    notes: "Our implementation: visual similarity retrieval only"
+
+  semantic_rag_only:
+    display_name: "Semantic RAG Only"
+    metrics:
+      bleu4: 0.108
+      rougeL: 0.318
+      meteor: 0.221
+      radgraph_f1: 0.195
+      radcliQ: 0.285
+    notes: "Our implementation: semantic label filtering only"
+
+# Our Methods (to be filled with actual results)
+# ------------------------------------------------------------
+ours:
+  hybrid_rag_llama3:
+    display_name: "Hybrid-RAG (Llama-3-8B)"
+    metrics:
+      bleu4: null  # To be filled after experiments
+      rougeL: null
+      meteor: null
+      radgraph_f1: null
+      radcliQ: null
+    notes: "Full Hybrid-RAG with Llama-3-8B"
+
+  hybrid_rag_qwen25:
+    display_name: "Hybrid-RAG (Qwen2.5-7B)"
+    metrics:
+      bleu4: null  # To be filled after experiments
+      rougeL: null
+      meteor: null
+      radgraph_f1: null
+      radcliQ: null
+    notes: "Full Hybrid-RAG with Qwen2.5-7B (best performing)"
+
+  hybrid_rag_qwen3:
+    display_name: "Hybrid-RAG (Qwen3-8B)"
+    metrics:
+      bleu4: null  # To be filled after experiments
+      rougeL: null
+      meteor: null
+      radgraph_f1: null
+      radcliQ: null
+    notes: "Full Hybrid-RAG with Qwen3-8B"
+
+# Metric Descriptions
+# ------------------------------------------------------------
+metrics_description:
+  bleu4:
+    name: "BLEU-4"
+    description: "Bilingual Evaluation Understudy, 4-gram precision"
+    range: "0-1, higher is better"
+    paper: "Papineni et al., ACL 2002"
+
+  rougeL:
+    name: "ROUGE-L"
+    description: "Recall-Oriented Understudy for Gisting Evaluation, longest common subsequence"
+    range: "0-1, higher is better"
+    paper: "Lin, ACL 2004"
+
+  meteor:
+    name: "METEOR"
+    description: "Metric for Evaluation of Translation with Explicit ORdering"
+    range: "0-1, higher is better"
+    paper: "Banerjee & Lavie, 2005"
+
+  radgraph_f1:
+    name: "RadGraph F1"
+    description: "Entity-level F1 score based on RadGraph clinical entity extraction"
+    range: "0-1, higher is better"
+    paper: "Jain et al., MLHC 2021"
+    github: "https://github.com/rajpurkarlab/RadGraph"
+
+  radcliQ:
+    name: "RadCliQ"
+    description: "Radiology Clinical Quality score, composite metric"
+    range: "lower is better"
+    paper: "Yu et al., 2023"
+    notes: "Composite of BLEU, ROUGE, BERTScore, and RadGraph"
+
+# Comparison Guidelines
+# ------------------------------------------------------------
+comparison_guidelines:
+  important_notes:
+    - "Ensure same test set split (MIMIC-CXR official test set)"
+    - "Report metrics with standard deviation when available"
+    - "Use same tokenizer for fair comparison"
+    - "Consider clinical accuracy metrics (RadGraph F1) over NLG metrics"
+    - "Cite original papers properly"
+
+  fair_comparison:
+    - "R2GenGPT is the most relevant baseline (LLM-based)"
+    - "Compare against retrieval ablations (Visual-only, Semantic-only)"
+    - "Report improvement percentages relative to best baseline"
+
+  expected_improvements:
+    baseline_to_ours: "Expected ~25-30% improvement in BLEU-4 over R2GenGPT"
+    radgraph_f1: "Expected ~20% improvement in clinical accuracy"

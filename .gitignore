@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights and checkpoints (large files)
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Index files (large) —— 只保留 mock 索引，方便 clone 后直接跑
+*.faiss
+*.index
+indexes/*
+!indexes/mock/
+!indexes/mock/**
+
+# Data files —— 只忽略真实数据集，保留源码模块与 mock 数据
+data/*
+!data/*.py
+!data/mock/
+!data/mock/**
+!data/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# Results
+results/
+
+# Cache
+.cache/
+*.pkl
+*.pickle
+
+# OS
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Runtime artifacts
+*.egg-info/

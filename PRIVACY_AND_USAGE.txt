@@ -1,0 +1,29 @@
+Data and usage notes
+====================
+
+1. Bundled content
+   - Source code for the Hybrid-RAG pipeline.
+   - A synthetic mock dataset (data/mock): 1,000 procedurally generated
+     grayscale images plus randomly generated reports/labels, and the
+     corresponding mock FAISS indexes (indexes/mock).
+     The images are NOT real radiographs; no patient data is included.
+
+2. Dataset not included
+   - MIMIC-CXR / MIMIC-CXR-JPG is NOT distributed here. It is a
+     credentialed dataset: you must register on PhysioNet, complete the
+     required training, and sign the data use agreement yourself.
+   - Do not commit MIMIC data, derived per-patient artifacts, or any
+     credential to this repository.
+
+3. Paths
+   - Local machine paths were replaced with generic placeholders
+     (/path/to/...). Configure them in configs/*.yaml before running.
+
+4. Model weights
+   - No LLM or vision-encoder weights are bundled. They are pulled from
+     their official sources at runtime.
+
+5. License
+   - Code is released under the MIT License (see LICENSE).
+   - Third-party components (BioMedCLIP, RadGraph, MIMIC-CXR) keep their
+     own licenses and terms.

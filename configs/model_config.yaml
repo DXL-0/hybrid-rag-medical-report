@@ -1,0 +1,108 @@
+# Model-specific configurations
+
+# BioMedCLIP configuration
+biomedclip:
+  model_name: "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+  image_resolution: 224
+  context_length: 256
+  embed_dim: 512
+  vision_cfg:
+    image_size: 224
+    patch_size: 16
+    width: 768
+    layers: 12
+    heads: 12
+  text_cfg:
+    context_length: 256
+    vocab_size: 30522
+    width: 768
+    heads: 12
+    layers: 12
+
+# CheXbert labels (14 disease categories)
+chexbert_labels:
+  - "No Finding"
+  - "Enlarged Cardiomediastinum"
+  - "Cardiomegaly"
+  - "Airspace Opacity"
+  - "Lung Lesion"
+  - "Edema"
+  - "Consolidation"
+  - "Pneumonia"
+  - "Atelectasis"
+  - "Pneumothorax"
+  - "Pleural Effusion"
+  - "Pleural Other"
+  - "Fracture"
+  - "Support Devices"
+
+# LLM configurations
+llm_configs:
+  llama3-8b:
+    name: "Llama-3-8B"
+    model_path: "meta-llama/Meta-Llama-3-8B"
+    tokenizer_path: "meta-llama/Meta-Llama-3-8B"
+    max_length: 8192
+    num_parameters: "8B"
+    memory_fp16: "16GB"
+    memory_4bit: "5GB"
+
+  vicuna-7b:
+    name: "Vicuna-7B-v1.5"
+    model_path: "lmsys/vicuna-7b-v1.5"
+    tokenizer_path: "lmsys/vicuna-7b-v1.5"
+    max_length: 4096
+    num_parameters: "7B"
+    memory_fp16: "14GB"
+    memory_4bit: "4.5GB"
+
+  qwen2-7b:
+    name: "Qwen2-7B"
+    model_path: "Qwen/Qwen2-7B"
+    tokenizer_path: "Qwen/Qwen2-7B"
+    max_length: 32768
+    num_parameters: "7B"
+    memory_fp16: "14GB"
+    memory_4bit: "4.5GB"
+
+# Quantization configurations
+quantization:
+  4bit:
+    load_in_4bit: true
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_use_double_quant: true
+    bnb_4bit_quant_type: "nf4"
+
+  8bit:
+    load_in_8bit: true
+    llm_int8_threshold: 6.0
+
+# Prompt templates
+prompt_templates:
+  naive: |
+    Generate a radiology report for the following chest X-ray image.
+    {examples}
+    Generate report for the current image:
+
+  reasoning: |
+    You are an expert radiologist. Analyze the chest X-ray image and generate a detailed report.
+
+    Follow these steps:
+    1. Identify the main findings
+    2. Describe any abnormalities
+    3. Provide a conclusion
+
+    {examples}
+
+    Now analyze the current image:
+
+  difference_aware: |
+    You are an expert radiologist. Analyze the chest X-ray image by comparing it with similar reference cases.
+
+    Reference cases:
+    {examples}
+
+    Key differences between the current image and reference cases:
+    {differences}
+
+    Based on the reference cases and identified differences, generate a radiology report for the current image:

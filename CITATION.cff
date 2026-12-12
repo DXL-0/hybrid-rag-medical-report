@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Hybrid-RAG Medical Report Generation"
+version: 0.1.0
+date-released: 2026-12-12
+url: "https://github.com/DXL-0/hybrid-rag-medical-report"
+authors:
+  - family-names: "Dong"
+    given-names: "Xiaolei"
+license: MIT
+keywords:
+  - medical imaging
+  - report generation
+  - retrieval-augmented generation
+  - chest x-ray
+abstract: |
+  Hybrid-RAG for Medical Report Generation is a framework that combines
+  visual features from chest X-rays with retrieval-augmented generation
+  to produce accurate and clinically relevant radiology reports.

@@ -1,0 +1,1 @@
+{"dimension": 512, "index_type": "Flat", "metric": "cosine", "nlist": 100, "nprobe": 10, "m": 32, "nbits": 8}

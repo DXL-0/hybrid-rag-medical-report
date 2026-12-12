@@ -1,0 +1,28 @@
+{
+  "num_samples": 1000,
+  "splits": {
+    "train": 700,
+    "valid": 150,
+    "test": 150
+  },
+  "labels": [
+    "No Finding",
+    "Enlarged Cardiomediastinum",
+    "Cardiomegaly",
+    "Airspace Opacity",
+    "Lung Lesion",
+    "Edema",
+    "Consolidation",
+    "Pneumonia",
+    "Atelectasis",
+    "Pneumothorax",
+    "Pleural Effusion",
+    "Pleural Other",
+    "Fracture",
+    "Support Devices"
+  ],
+  "image_size": [
+    224,
+    224
+  ]
+}
