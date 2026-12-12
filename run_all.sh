@@ -150,7 +150,7 @@ echo "  - 训练日志: $LOG_DIR"
 echo -e "\n下一步:"
 echo "  1. 检查实验结果: cat $RESULTS_DIR/experiment_summary.json"
 echo "  2. 查看图表: open $FIGURES_DIR/"
-echo "  3. 撰写论文: 参考 docs/EXPERIMENT_GUIDE.md"
+echo "  3. 结果整理: see results/ and docs/"
 
 # ============================================================================
 # 生成结果摘要
